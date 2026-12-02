@@ -1,6 +1,6 @@
 {
   "name": "apptentive-cordova",
-  "version": "7.1.0",
+  "version": "7.4.0",
   "description": "Apptentive Plugin For Cordova",
   "cordova": {
     "id": "apptentive-cordova",
@@ -21,7 +21,8 @@
   ],
   "engines": {
     "cordova": ">=10.0.1",
-    "cordova-android": ">=9.0.0"
+    "cordova-android": ">=12.0.0",
+    "cordova-ios": ">=8.0.0"
   },
   "author": "Apptentive",
   "license": "BSD",

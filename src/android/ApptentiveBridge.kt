@@ -1,3 +1,5 @@
+@file:OptIn(InternalUseOnly::class)
+
 package com.apptentive.cordova
 
 import android.app.Activity
@@ -10,17 +12,14 @@ import apptentive.com.android.feedback.EngagementResult
 import apptentive.com.android.feedback.model.EventNotification
 import apptentive.com.android.feedback.model.MessageCenterNotification
 import apptentive.com.android.feedback.RegisterResult
-import apptentive.com.android.util.InternalUseOnly
-import apptentive.com.android.util.Log
+import apptentive.com.android.core.InternalUseOnly
 import apptentive.com.android.util.LogLevel
-import apptentive.com.android.util.LogTag
 import org.apache.cordova.CallbackContext
 import org.apache.cordova.CordovaPlugin
 import org.apache.cordova.PluginResult
 import org.json.JSONArray
 import org.json.JSONException
 
-@OptIn(InternalUseOnly::class)
 class ApptentiveBridge : CordovaPlugin(), ApptentiveActivityInfo {
 
   private var isApptentiveRegistered = false
@@ -31,7 +30,7 @@ class ApptentiveBridge : CordovaPlugin(), ApptentiveActivityInfo {
   override fun onResume(multitasking: Boolean) {
     super.onResume(multitasking)
     if (isApptentiveRegistered) {
-      Log.d(CORDOVA_TAG, "Registering ApptentiveInfoCallback")
+      android.util.Log.d("Apptentive", "[CORDOVA] Registering ApptentiveInfoCallback")
       Apptentive.registerApptentiveActivityInfoCallback(this)
     }
   }
@@ -79,7 +78,7 @@ class ApptentiveBridge : CordovaPlugin(), ApptentiveActivityInfo {
           configuration?.let {
             Apptentive.register(currentActivity.application, configuration) {
               if (it == RegisterResult.Success) {
-                Log.d(CORDOVA_TAG, "Register Apptentive: Success")
+                android.util.Log.d("Apptentive", "[CORDOVA] Register Apptentive: Success")
                 isApptentiveRegistered = true
 
                 handlePostRegister()
@@ -218,7 +217,7 @@ class ApptentiveBridge : CordovaPlugin(), ApptentiveActivityInfo {
       }
       ACTION_ADD_UNREAD_MESSAGES_LISTENER -> {
         return if (isApptentiveRegistered) {
-          Log.d(CORDOVA_TAG, "Observing Message Center Notification")
+          android.util.Log.d("Apptentive", "[CORDOVA] Observing Message Center Notification")
           unreadCallbackContext = callbackContext
           Apptentive.messageCenterNotificationObservable.observe(::observeUnreadMessageListener)
           true
@@ -232,7 +231,7 @@ class ApptentiveBridge : CordovaPlugin(), ApptentiveActivityInfo {
       }
       ACTION_SET_ON_SURVEY_FINISHED_LISTENER -> {
         if (isApptentiveRegistered) {
-          Log.d(CORDOVA_TAG, "Observing Survey finished notification")
+          android.util.Log.d("Apptentive", "[CORDOVA] Observing Survey finished notification")
           surveyCallbackContext = callbackContext
           Apptentive.eventNotificationObservable.observe(::observeSurveyFinishedListener)
         } else {
@@ -342,13 +341,13 @@ class ApptentiveBridge : CordovaPlugin(), ApptentiveActivityInfo {
   private fun handlePostRegister() {
     // We also do this in onResume, but doing it here as well might help
     //   avoid some race conditions that we've encountered before.
-    Log.d(CORDOVA_TAG, "Registering ApptentiveInfoCallback")
+    android.util.Log.d("Apptentive", "[CORDOVA] Registering ApptentiveInfoCallback")
     Apptentive.registerApptentiveActivityInfoCallback(this)
   }
 
     // Handle new message center notification
   private fun observeUnreadMessageListener(notification: MessageCenterNotification?) {
-    Log.v(CORDOVA_TAG, "Message Center notification received: $notification")
+    android.util.Log.d("Apptentive", "[CORDOVA] Message Center notification received: $notification")
     val result = PluginResult(PluginResult.Status.OK, notification?.unreadMessageCount ?: 0)
     result.setKeepCallback(true)
     unreadCallbackContext?.sendPluginResult(result)
@@ -357,7 +356,7 @@ class ApptentiveBridge : CordovaPlugin(), ApptentiveActivityInfo {
   // Handle survey listener notification
   private fun observeSurveyFinishedListener(notification: EventNotification?) {
     if (notification?.interaction == "Survey" && notification.name == "submit") {
-      Log.v(CORDOVA_TAG, "Survey finished notification received: $notification")
+      android.util.Log.d("Apptentive", "[CORDOVA] Survey finished notification received: $notification")
       val result = PluginResult(PluginResult.Status.OK, true)
       result.setKeepCallback(true)
       surveyCallbackContext?.sendPluginResult(result)
@@ -375,8 +374,6 @@ class ApptentiveBridge : CordovaPlugin(), ApptentiveActivityInfo {
   }
 
   private companion object {
-    val CORDOVA_TAG = LogTag("CORDOVA")
-
     const val MANIFEST_KEY_APPTENTIVE_KEY = "apptentive_key"
     const val MANIFEST_KEY_APPTENTIVE_SIGNATURE = "apptentive_signature"
 
