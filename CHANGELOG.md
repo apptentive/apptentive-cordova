@@ -29,6 +29,27 @@ This document lets you know what has changed in the Cordova plugin. For changes 
 - Region and iOS font are set with the new `REGION` and `IOS_FONT_NAME` plugin variables at install time
 - The `IOS_SANITIZE_LOG_MESSAGES` plugin variable has been removed
 
+#### Android SDK Changes (7.1.1 → 7.4.0)
+
+**New Features**
+- SDK kill switch support: the SDK can now be remotely disabled for churned customers; disabled state persists across process restarts
+- Interaction throttling (per-session interaction limit) is now fully enabled and enforced from the server
+- Support for positioning prompts at the top, bottom, or center of the screen
+- Person and Device custom data API updates are now consolidated and sent on app exit
+- SDK now sends `where_event` data identifying the triggering event with all interaction launch events
+
+**Improvements**
+- Target SDK bumped to 36 with Gradle/AGP upgrade to support Android 17
+
+**Fixes**
+- Android Activity resumption crash resolved
+- Survey edge-to-edge layout issues fixed on Android 15/16
+- `EnjoymentDialog` dismiss incorrectly triggered during device rotation while Love Dialog was open
+- Links in Prompt titles, content, Card Survey introductions, and question text are now tappable
+- Accessibility: Survey min/max labels no longer recognized as actionable with an external keyboard
+- 422 error resolved when answering required survey questions
+- Dialog creation flow updated to apply Material theming during early initialization, preventing crashes
+
 # 2026-04-29 - v7.1.0
 
 - Apptentive Android SDK: 7.1.1
