@@ -35,7 +35,7 @@
         <!-- Setup Cordova config.xml file -->
         <config-file target="res/xml/config.xml" parent="/*">
           <preference name="GradlePluginKotlinEnabled" value="true"/>
-          <preference name="GradlePluginKotlinVersion" value="1.7.20"/>
+          <preference name="GradlePluginKotlinVersion" value="1.9.21"/>
           
           <feature name="ApptentiveBridge">
               <param name="android-package" value="com.apptentive.cordova.ApptentiveBridge"/>

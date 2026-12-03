@@ -15,6 +15,7 @@ package-lock.json
 # Idea
 /.idea
 /src/android/.idea
+/src/android/*.iml
 
 # res
 resources/signingsrc/.idea/

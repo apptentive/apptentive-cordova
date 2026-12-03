@@ -9,13 +9,7 @@ object Util {
    */
   fun getManifestMetadataString(context: Context, key: String): String? {
     try {
-      val appPackageName = context.packageName
-      val packageManager = context.packageManager
-      val packageInfo = packageManager.getPackageInfo(
-        appPackageName,
-        PackageManager.GET_META_DATA or PackageManager.GET_RECEIVERS
-      )
-      val metaData = packageInfo?.applicationInfo?.metaData
+      val metaData = context.packageManager.getApplicationInfo(context.packageName, PackageManager.GET_META_DATA).metaData
       return metaData?.getString(key)?.trim()
     } catch (e: Exception) {
       android.util.Log.e("Apptentive", "[CORDOVA] Unexpected error while reading application or package info.")
@@ -23,18 +17,9 @@ object Util {
     return null
   }
 
-  /**
-   * Helper method for resolving manifest metadata [Boolean] value
-   */
   fun getManifestMetadataBoolean(context: Context, key: String, default: Boolean): Boolean {
     try {
-      val appPackageName = context.packageName
-      val packageManager = context.packageManager
-      val packageInfo = packageManager.getPackageInfo(
-        appPackageName,
-        PackageManager.GET_META_DATA or PackageManager.GET_RECEIVERS
-      )
-      val metaData = packageInfo?.applicationInfo?.metaData
+      val metaData = context.packageManager.getApplicationInfo(context.packageName, PackageManager.GET_META_DATA).metaData
       return metaData?.getBoolean(key) == true
     } catch (e: Exception) {
       android.util.Log.e("Apptentive", "[CORDOVA] Unexpected error while reading application or package info.", e)
@@ -42,18 +27,9 @@ object Util {
     return default
   }
 
-  /**
-  * Helper method for resolving manifest metadata [Int] value
-  */
   fun getManifestMetadataInt(context: Context, key: String): Int? {
     try {
-      val appPackageName = context.packageName
-      val packageManager = context.packageManager
-      val packageInfo = packageManager.getPackageInfo(
-        appPackageName,
-        PackageManager.GET_META_DATA or PackageManager.GET_RECEIVERS
-      )
-      val metaData = packageInfo?.applicationInfo?.metaData
+      val metaData = context.packageManager.getApplicationInfo(context.packageName, PackageManager.GET_META_DATA).metaData
       return metaData?.getInt(key)
     } catch (e: Exception) {
       android.util.Log.e("Apptentive", "[CORDOVA] Unexpected error while reading application or package info.", e)
