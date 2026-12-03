@@ -116,7 +116,7 @@
         <framework src="Foundation.framework" weak="true"/>
         <framework src="OSLog.framework" weak="true"/>
         <framework src="QuartzCore.framework" weak="true"/>
-        <framework src="Storekit.framework" weak="true"/>
+        <framework src="StoreKit.framework" weak="true"/>
         <framework src="SystemConfiguration.framework" weak="true"/>
         <framework src="UIKit.framework" weak="true"/>
 
